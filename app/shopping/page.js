@@ -2,13 +2,13 @@
 "use client";
 
 import "./shop.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, Suspense } from "react";
 import gsap from "gsap";
 import { cars } from "../data/car";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function Page() {
+function ShoppingContent() {
     const headingRef = useRef(null);
 
     const router = useRouter();
@@ -16,7 +16,6 @@ export default function Page() {
 
     const ids = searchParams.get("ids");
 
-    // AI search ke according cars filter
     const filteredCars = ids
         ? cars.filter((car) =>
             ids.split(",").includes(String(car.id))
@@ -55,7 +54,6 @@ export default function Page() {
     return (
         <>
             <div className="heading-container">
-
                 <h1 ref={headingRef} className="heading">
                     {heading.split("").map((letter, index) => (
                         <span key={index}>
@@ -71,15 +69,12 @@ export default function Page() {
                         </button>
                     </div>
                 )}
-
             </div>
 
             <div className="carCards">
-
                 {filteredCars.length > 0 ? (
                     filteredCars.map((card) => (
                         <div className="cards" key={card.id}>
-
                             <Image
                                 src={card.image}
                                 alt={card.title}
@@ -96,20 +91,24 @@ export default function Page() {
                             </p>
 
                             <div className="shopping-btn">
-                                <button
-                                    onClick={() => detailCard(card)}
-                                >
+                                <button onClick={() => detailCard(card)}>
                                     More Details
                                 </button>
                             </div>
-
                         </div>
                     ))
                 ) : (
                     <h2>No matching cars found!</h2>
                 )}
-
             </div>
-            </>
+        </>
+    );
+}
+
+export default function Page() {
+    return (
+        <Suspense fallback={<p>Loading cars...</p>}>
+            <ShoppingContent />
+        </Suspense>
     );
 }
