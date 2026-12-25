@@ -1,7 +1,7 @@
 .detailCard {
     display: flex;
     justify-content: center;
-    align-items: stretch;
+    align-items: center;
     width: 100%;
     padding: 10px;
     position: static;
