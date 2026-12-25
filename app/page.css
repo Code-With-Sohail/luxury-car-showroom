@@ -1,0 +1,141 @@
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    flex-direction: column;
+
+}
+
+.login h1 {
+    margin: 100px 0 0 0;
+    text-align: center;
+    font-size: 4rem;
+    margin : 0 0 10px 6px;
+}
+
+.social-login {
+    display: flex;
+    margin-top: 30px;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-direction: column;
+}
+
+.loginCard{
+    width: 100%;
+}
+
+.loginCard button {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.loginCard button:hover {
+    transform: scale(0.96);
+}
+
+.loginCard button p {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+
+.loginCard button img {
+    margin: 0;
+}
+
+/* =========================================================
+   RESPONSIVE STYLES
+   ========================================================= */
+
+/* Fit protection (all screens) */
+.login,
+.login *,
+.login *::before,
+.login *::after {
+    box-sizing: border-box;
+}
+
+.login {
+    height: auto;            /* grows instead of clipping on short screens */
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-inline: 16px;
+}
+
+.social-login,
+.loginCard {
+    max-width: 100%;
+}
+
+.loginCard button {
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.loginCard button img {
+    flex-shrink: 0;
+}
+
+.loginCard button p {
+    min-width: 0;
+    text-align: left;
+}
+
+/* QHD, ultrawide and 4K */
+@media (min-width: 2200px) and (min-height: 1100px) {
+    .login h1 { font-size: 6rem; }
+    .social-login { gap: 34px; margin-top: 44px; }
+    .loginCard button { padding: 16px 22px; gap: 18px; }
+    .loginCard button p { font-size: 24px; }
+}
+
+/* Tablet and mobile: leave room for the fixed navbar */
+@media (max-width: 768px) {
+    .login {
+        padding-block: 90px 30px;
+    }
+
+    .login h1 {
+        font-size: clamp(2.2rem, 11vw, 4rem);
+        margin-left: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .social-login {
+        width: min(100%, 340px);
+        gap: 16px;
+        margin-top: 22px;
+    }
+
+    .loginCard button p {
+        font-size: 16px;
+    }
+}
+
+/* Phones in landscape */
+@media (orientation: landscape) and (max-height: 500px) {
+    .login {
+        padding-block: 90px 20px;
+    }
+
+    .login h1 { font-size: 2.4rem; }
+    .social-login { margin-top: 12px; gap: 10px; }
+    .loginCard button { padding-block: 4px; }
+}

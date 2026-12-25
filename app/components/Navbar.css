@@ -1,0 +1,663 @@
+
+/* =====================================
+   MAIN NAVBAR
+===================================== */
+
+.nav,
+.navbar,
+.button-search,
+.search-input {
+    box-sizing: border-box;
+}
+
+.nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 0 10px;
+    margin-top: 10px;
+    position: relative;
+    z-index: 100000;
+}
+
+/* Logged Out Navbar */
+
+.nav.logged-out {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+/* Logged In Navbar */
+
+.nav.logged-in {
+    justify-content: space-between;
+}
+
+/* =====================================
+   NAVBAR GLASS DESIGN
+===================================== */
+
+.navbar {
+    position :relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 5px 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Navigation Links */
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 1;
+    min-width: 0;
+
+    list-style: none;
+    gap: clamp(12px, 2vw, 35px);
+
+    margin: 0 0 0 25px;
+    padding: 0;
+}
+
+.navbar ul img {
+    width: clamp(50px, 7vw, 100px);
+    height: auto;
+    object-fit: contain;
+    margin-right: auto;
+    flex-shrink: 0;
+}
+
+.navbar ul li {
+    cursor: pointer;
+    font-size: clamp(12px, 1.2vw, 19px);
+    color: white;
+    white-space: nowrap;
+}
+
+/* Link Hover Underline */
+
+.navbar a {
+    position: relative;
+    text-decoration: none;
+    color: white;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #00aaff;
+    transition: width 0.4s ease-in-out;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* =====================================
+   SEARCH + LOGOUT
+===================================== */
+
+.button-search {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex: 0 1 42%;
+    min-width: 0;
+    width: auto;
+}
+
+.button-search .search-input {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    gap: 12px;
+}
+
+/* Search Input */
+
+.search-input input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 450px;
+
+    padding: 12px 20px;
+
+    border-radius: 50px;
+    outline: none;
+    color: white;
+    font-size: 16px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.search-input input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.search-input input:hover,
+.search-input input:focus {
+    background: rgba(0, 150, 255, 0.2);
+    border-color: #00aaff;
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.4);
+}
+
+/* =====================================
+   LOGOUT BUTTON
+===================================== */
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn button {
+    padding: 12px 30px;
+
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(0, 140, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.btn button:hover {
+    background: rgba(0, 150, 255, 0.2);
+    border-color: #00aaff;
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.4);
+}
+
+.btn button:active {
+    transform: scale(0.96);
+}
+
+/* =====================================
+   AI SEARCH LOADING
+===================================== */
+
+.nav.logged-in .button-search .search-input {
+    position: relative;
+}
+
+.search-loading {
+    position: absolute;
+    top: 100%;
+    left: 10px;
+
+    margin: 5px 0 0;
+    color: #00aaff;
+    font-size: 13px;
+    white-space: nowrap;
+    z-index: 1000;
+}
+
+/* =====================================
+   HAMBURGER BUTTON
+===================================== */
+
+.hamburger {
+    display: none;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    padding: 10px;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    z-index: 100002;
+}
+
+.hamburger span {
+    display: block;
+    width: 27px;
+    height: 3px;
+
+    background: white;
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+}
+
+/* Hamburger Animation */
+
+.hamburger.open span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* =====================================
+   NOTIFICATION POPUP
+===================================== */
+
+.notification-popup {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+
+    z-index: 100000;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 280px;
+    padding: 16px 20px;
+
+    background: rgba(8, 19, 39, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+    animation: notificationEnter 0.5s
+        cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.notification-popup p {
+    color: white;
+    font-size: 14px;
+    margin: 0;
+    flex: 1;
+}
+
+.notification-icon {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.notification-popup button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.notification-popup.warning {
+    border-left: 4px solid #ffb020;
+}
+
+.notification-popup.warning .notification-icon {
+    color: #ffb020;
+}
+
+.notification-popup.error {
+    border-left: 4px solid #ff4545;
+}
+
+.notification-popup.error .notification-icon {
+    color: #ff4545;
+}
+
+@keyframes notificationEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =====================================
+   DESKTOP
+===================================== */
+
+@media (min-width: 901px) {
+
+    .hamburger {
+        display: none;
+    }
+
+    .navbar ul {
+        display: flex !important;
+    }
+
+    .nav.logged-in .navbar {
+        flex: 1 1 auto;
+        width: auto;
+    }
+
+    .nav.logged-in .button-search {
+        flex: 0 1 42%;
+    }
+}
+
+/* =====================================
+   TABLET + MOBILE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .nav {
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    /* Left Side */
+
+    .nav > .navbar {
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        flex: 0 0 auto;
+        width: auto;
+
+        padding: 4px 6px;
+    }
+
+    /* Show Hamburger */
+
+    .hamburger {
+        display: flex;
+    }
+
+    /* Dropdown Hidden */
+
+    .navbar ul {
+        display: none;
+
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+
+        width: 210px;
+        min-width: 210px;
+
+        margin: 0;
+        padding: 20px;
+
+        gap: 18px;
+
+        background: rgba(8, 19, 39, 0.96);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 15px;
+
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+        z-index: 100001;
+    }
+
+    /* Dropdown Open */
+
+    .navbar ul.open {
+        display: flex !important;
+    }
+
+    .navbar ul img {
+        width: 75px;
+        margin-bottom: 8px;
+    }
+
+    .navbar ul li {
+        font-size: 15px;
+    }
+
+    /* Right Side Search + Logout */
+
+    .nav.logged-in > .button-search {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+
+        margin-left: auto;
+    }
+
+    .nav.logged-in .button-search .search-input {
+        width: 100%;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .nav.logged-in .button-search input {
+        width: 0;
+        max-width: none;
+        min-width: 0;
+        flex: 1 1 auto;
+
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .nav.logged-in .button-search .btn button {
+        min-width: 70px;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .nav {
+        padding-left: 6px;
+        padding-right: 6px;
+        gap: 5px;
+    }
+
+    .nav > .navbar {
+        padding: 4px;
+        border-radius: 14px;
+    }
+
+    .hamburger {
+        padding: 8px;
+    }
+
+    .hamburger span {
+        width: 23px;
+        height: 2.5px;
+    }
+
+    .nav.logged-in .button-search .search-input {
+        gap: 5px;
+    }
+
+    .nav.logged-in .button-search input {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .nav.logged-in .button-search .btn button {
+        min-width: 58px;
+        padding: 9px 8px;
+        font-size: 11px;
+    }
+
+    .notification-popup {
+        top: 12px;
+        right: 10px;
+        left: 10px;
+
+        min-width: 0;
+        width: auto;
+        padding: 12px;
+    }
+}
+
+/* =====================================
+   EXTRA SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+
+    .nav {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .hamburger {
+        padding: 7px;
+    }
+
+    .hamburger span {
+        width: 20px;
+    }
+
+    .nav.logged-in .button-search .search-input {
+        gap: 4px;
+    }
+
+    .nav.logged-in .button-search input {
+        padding: 8px 6px;
+        font-size: 10px;
+    }
+
+    .nav.logged-in .button-search .btn button {
+        min-width: 52px;
+        padding: 8px 5px;
+        font-size: 10px;
+    }
+
+    .notification-popup p {
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   LARGE SCREENS
+===================================== */
+
+@media (min-width: 1600px) {
+
+    .nav {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .navbar {
+        padding: 8px 25px;
+    }
+
+    .navbar ul {
+        gap: 35px;
+    }
+
+    .nav.logged-in .button-search input {
+        max-width: 550px;
+    }
+}
+
+@media (min-width: 2200px) {
+
+    .nav {
+        max-width: 2400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .navbar ul {
+        gap: 45px;
+    }
+
+    .navbar ul li {
+        font-size: 20px;
+    }
+}
+
+/* Logged Out Hamburger Right Side */
+
+.nav.logged-out .navbar {
+    justify-content: flex-end;
+}
+
+.nav.logged-out .hamburger {
+    margin-left: auto;
+}
+
+@media (max-width: 900px) {
+    .nav.logged-out > .navbar {
+        width: 100% !important;
+        justify-content: flex-end !important;
+        margin-left: auto !important;
+    }
+
+    .nav.logged-out .hamburger {
+        display: flex !important;
+        margin-left: auto !important;
+        margin-right: 15px !important;
+    }
+}

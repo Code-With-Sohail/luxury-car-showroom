@@ -1,0 +1,313 @@
+.detailCard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    position: static;
+    gap: 30px;
+    margin: 60px 0 0 0;
+}
+
+.left {
+    padding: 5px 5px 5px 5px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(-150px);
+    margin-top: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 140, 255, 0.15);
+}
+
+.right {
+    padding: 10px 6px 10px 5px;
+    color: white;
+    margin-top: 15px;
+    width: 50%;
+    opacity: 0;
+    transform: translateX(150px);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 140, 255, 0.15);
+}
+
+.right h2 {
+    margin: 5px 0 10px 0;
+    font-size: 3.5rem;
+    font-family: "Dancing Script", cursive;
+}
+
+.para {
+    font-size: 25px;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+.price {
+    font-size: 25px;
+    margin: 10px 0 5px 0;
+}
+
+.quantity {
+    display: flex;
+    /* justify-content: flex-start; */
+    align-items: center;
+    margin: 10px 0 0 -3px;
+    gap: 15px;
+}
+
+h3 span {
+    font-size: 20px;
+}
+
+.buy-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.buy-btn button {
+    padding: 10px 5px 10px 5px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 15px;
+    width: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 140, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.buy-btn button:hover {
+    background: rgba(0, 150, 255, 0.2);
+    border-color: #00aaff;
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.buy-btn button:active {
+    transform: scale(0.96);
+}
+
+.plus {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    box-shadow: 0 8px 25px rgba(0, 140, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.plus:hover {
+    background: rgba(0, 150, 255, 0.2);
+    border-color: #00aaff;
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.4);
+}
+
+.minus {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 140, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.minus:hover {
+    background: rgba(0, 150, 255, 0.2);
+    border-color: #00aaff;
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.4);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 999999;
+}
+
+.done {
+    width: 350px;
+    padding: 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    box-shadow: 0 0 40px rgba(0, 140, 255, 0.2);
+    color: white;
+}
+
+.done img {
+    color: white;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    /* cursor: pointer; */
+    box-shadow: 0 8px 25px rgba(0, 140, 255, 0.15);
+}
+
+.done h1 {
+    margin: 10px 0 10px 0;
+    font-size: 2.8rem;
+    font-family: "Dancing Script", cursive;
+    color: white;
+}
+
+.done p{
+    font-size: 20 px;
+}
+
+.done button {
+    padding: 8px;
+    border: none;
+    margin: 10px 0 0 0 ;
+    width: 40%;
+    font-size: 18px;
+    border-radius: 10px;
+    background: #0284c7;
+    box-shadow: 0 0 5px 0 black;
+    color: black;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.done button:hover {
+    background: #38bdf8;
+    transform: scale(1.05);
+}
+
+/* =========================================================
+   RESPONSIVE STYLES
+   ========================================================= */
+
+/* Overflow protection (all screens) */
+.detailCard,
+.detailCard *,
+.overlay,
+.overlay * {
+    box-sizing: border-box;
+}
+
+.detailCard {
+    overflow-x: clip; /* hides the off-screen slide-in start positions */
+}
+
+.left,
+.right {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.left {
+    max-width: 50%;
+}
+
+.left img,
+.done img {
+    max-width: 100%;
+    height: auto;
+}
+
+.quantity {
+    flex-wrap: wrap;
+}
+
+.overlay {
+    height: 100dvh;
+    padding: 16px;
+    overflow-y: auto;
+    align-items: safe center;
+}
+
+.done {
+    max-width: 100%;
+}
+
+/* Large desktops */
+@media (min-width: 1600px) {
+    .detailCard {
+        max-width: 1500px;
+        margin-inline: auto;
+        gap: 50px;
+    }
+}
+
+/* QHD, ultrawide and 4K */
+@media (min-width: 2200px) and (min-height: 1100px) {
+    .detailCard { max-width: 2000px; gap: 70px; }
+    .right { padding: 24px; }
+    .right h2 { font-size: 4.5rem; }
+    .para,
+    .price { font-size: 30px; }
+    .buy-btn button { font-size: 20px; padding-block: 14px; }
+}
+
+/* Laptops and landscape tablets */
+@media (max-width: 1200px) {
+    .detailCard { gap: 20px; padding-inline: 16px; }
+    .right { padding: 14px; }
+    .right h2 { font-size: clamp(2.3rem, 4.5vw, 3.5rem); }
+    .para,
+    .price { font-size: clamp(18px, 2.1vw, 25px); }
+}
+
+/* Tablets: stack image above details */
+@media (max-width: 900px) {
+    .detailCard {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .left,
+    .right {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .left { text-align: center; }
+    .right { padding: 20px; }
+    .para,
+    .price { font-size: 20px; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .detailCard { padding-inline: 12px; }
+    .right { padding: 16px; }
+    .right h2 { font-size: clamp(2rem, 10vw, 2.6rem); }
+    .para,
+    .price { font-size: 17px; }
+    h3 span { font-size: 17px; }
+    .buy-btn button { width: 100%; padding-block: 13px; }
+
+    .done { padding: 25px 18px; }
+    .done h1 { font-size: 2.2rem; }
+    .done button { width: 60%; }
+}
