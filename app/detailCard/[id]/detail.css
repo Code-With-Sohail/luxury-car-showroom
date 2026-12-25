@@ -25,6 +25,8 @@
     box-shadow: 0 8px 25px rgba(0, 140, 255, 0.15);
 }
 
+
+
 .right {
     padding: 10px 6px 10px 5px;
     color: white;
@@ -227,13 +229,7 @@ h3 span {
 
 .left {
     max-width: 50%;
-}
-
-.left img,
-.done img {
-    max-width: 100%;
-    height: auto;
-}
+} 
 
 .quantity {
     flex-wrap: wrap;

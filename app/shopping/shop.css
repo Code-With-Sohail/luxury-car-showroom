@@ -131,10 +131,7 @@
     overflow-wrap: break-word;
 }
 
-/* .cards img {
-    max-width: 100%;
-    height: auto;
-} */
+
 
 /* "Show all" button: never narrower than its label */
 .AIshow-btn button {
